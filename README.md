@@ -36,7 +36,6 @@ The predictive power of this model comes from highly curated, custom-engineered 
 
 ## 📂 Project Structure
 ```text
-├── World_Cup_Prediction/    # Core ML pipeline, notebooks, or scripts
 ├── Worldcup.ipynb           # Data Exploration, Feature Engineering & Model Training
 ├── Streamlit.py             # Streamlit Dashboard Web Application Code
 ├── historical_teams_data.csv# Cleaned historical team stats
