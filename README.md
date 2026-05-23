@@ -2,7 +2,7 @@
 
 An end-to-end Machine Learning and Interactive Web Application designed to predict FIFA World Cup match outcomes and analyze team strengths using advanced feature engineering. Powered by **XGBoost** and **Streamlit**.
 
-🌍 **Live Demo:** [Click Here to View the Dashboard](https://YOUR_STREAMLIT_URL_HERE.streamlit.app) *(Replace with your actual Streamlit link)*
+🌍 **Live Demo:** [Click Here to View the Dashboard](https://fifaworldcup-kpduypvsu9szbfc232fyew.streamlit.app/)
 
 ---
 

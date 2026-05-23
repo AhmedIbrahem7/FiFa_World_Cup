@@ -3,14 +3,11 @@ import pandas as pd
 import numpy as np
 import xgboost as xgb
 
-# إعدادات الصفحة الأساسية للتطبيق
 st.set_page_config(
     page_title="World Cup Match Winner Predictor",
     page_icon="⚽",
-    layout="wide"
-)
+    layout="wide")
 
-# دالة الـ Feature Engineering بناءً على الكود الخاص بك
 def engineer_features(df):
     df = df.copy()
     
@@ -53,7 +50,6 @@ def engineer_features(df):
     )
     return df
 
-# 📊 قاعدة بيانات تصنيف الفيفا للمنتخبات (Rank, Points) لتحديثها تلقائياً
 FIFA_DATABASE = {
     "Argentina": {"rank": 1, "points": 1860},
     "France": {"rank": 2, "points": 1845},
@@ -84,20 +80,17 @@ FIFA_DATABASE = {
 
 TEAMS_LIST = sorted(list(FIFA_DATABASE.keys()))
 
-# واجهة المستخدم الرئيسية
 st.title("⚽ World Cup Match Winner Predictor")
 st.markdown("Choose your national team to predict their chances")
 
 st.markdown("---")
 
-# 🌍 فلتر اختيار المنتخب والفرقة بأعلى الشاشة
 col_filter1, col_filter2 = st.columns([2, 1])
 with col_filter1:
     selected_team = st.selectbox("🎯(Select Team):", TEAMS_LIST, index=0)
 with col_filter2:
     st.info(f"📋 Current Team: **{selected_team}**")
 
-# جلب بيانات الفيفا تلقائياً بناءً على اختيار المستخدم
 team_fifa_rank = FIFA_DATABASE[selected_team]["rank"]
 team_fifa_points = FIFA_DATABASE[selected_team]["points"]
 
@@ -137,7 +130,6 @@ with st.sidebar:
     travel_distance_avg = st.number_input("Travel Distance Average", min_value=0.0, value=100.0)
     climate_similarity_score = st.slider("Climate Similarity Score", 0.0, 1.0, 0.8)
 
-# تجهيز قاموس البيانات من المدخلات الأساسية
 input_data = {
     'fifa_rank': fifa_rank, 'fifa_points': fifa_points,
     'wins_last_10_matches': wins_last_10, 'losses_last_10_matches': losses_last_10,
@@ -152,11 +144,9 @@ input_data = {
     'travel_distance_avg': travel_distance_avg, 'climate_similarity_score': climate_similarity_score
 }
 
-# تحويل المدخلات الحالية إلى DataFrame وتطبيق الـ Feature Engineering
 input_df = pd.DataFrame([input_data])
 processed_df = engineer_features(input_df)
 
-# عرض البيانات بعد معالجتها وحساب المؤشرات الجديدة للمستخدم
 st.write(f"### 📊Prediction Results for (**{selected_team}**)")
 col1, col2, col3 = st.columns(3)
 with col1:
@@ -173,7 +163,6 @@ with col3:
     st.metric("Contextual Advantage", f"{processed_df['contextual_advantage'].iloc[0]:.2f}")
 
 
-# تهيئة وتدريب الموديل بناءً على المعاملات الخاصة بك
 @st.cache_resource
 def load_trained_model():
     model = xgb.XGBClassifier(
@@ -184,14 +173,13 @@ def load_trained_model():
     )
     
     try:
-        # قراءة ملف الـ CSV الأساسي إذا كان موجوداً
         train_data = pd.read_csv('train.csv')
         X_train = train_data[list(input_data.keys())].copy()
         y_train = train_data['winner'].copy()
         X_train_eng = engineer_features(X_train)
         model.fit(X_train_eng, y_train)
     except:
-        # الحل الذكي الاحتياطي في حال غياب ملف الـ CSV
+      
         mock_data = []
         mock_targets = []
         np.random.seed(42)
@@ -222,7 +210,6 @@ model = load_trained_model()
 st.markdown("---")
 st.subheader("🔮(Match Prediction Results)")
 
-# زر التنبؤ
 if st.button("🚀 Calculate Winning Probability", type="primary"):
     prediction_proba = model.predict_proba(processed_df)[0]
     prediction = model.predict(processed_df)[0]
